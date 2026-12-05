@@ -59,6 +59,8 @@ public class PlatformerPlayer : MonoBehaviour
 
     void Update()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         if (knockbackTimer > 0f)
         {
             knockbackTimer -= Time.deltaTime;
@@ -90,7 +92,7 @@ public class PlatformerPlayer : MonoBehaviour
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 canJump = false;
-                AudioSource.PlayClipAtPoint(jumpSound, Camera.main.transform.position, 0.5f);
+                AudioSource.PlayClipAtPoint(jumpSound, Camera.main.transform.position, 1f);
             }
         }
 
@@ -320,6 +322,8 @@ public class PlatformerPlayer : MonoBehaviour
 
     public void Death()
     {
+        if (GameManager.Instance.IsGameOver) return;
+
         StopClimbing();
         StopHanging();
         knockbackTimer = 0f;
@@ -338,6 +342,5 @@ public class PlatformerPlayer : MonoBehaviour
 
     sfxSource.pitch = Random.Range(0.9f, 1.1f);
     sfxSource.PlayOneShot(climbSounds[Random.Range(0, climbSounds.Length)], 0.5f);
-    Debug.Log("Climb step sound played");
 }
 }

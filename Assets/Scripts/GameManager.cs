@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
     public int Health { get; private set; }
     public int Lives { get; private set; }
     public bool IsGameOver { get; private set; }
+    public bool IsPaused { get; private set; }
+    public bool IsPlaying => !IsGameOver && !IsPaused;
 
     public event Action OnStatsChanged;
 
@@ -151,6 +153,20 @@ public class GameManager : MonoBehaviour
         OnWin?.Invoke();
     }
 
+    public void SetPaused(bool paused)
+    {
+        if (IsGameOver) return;
+
+        IsPaused = paused;
+        Time.timeScale = paused ? 0f : 1f;
+        AudioListener.pause = paused;
+    }
+
+    public void GoToMenu()
+    {
+        RestartAt(0);
+    }
+
     public void RestartGame()
     {
         RestartAt(SceneManager.GetActiveScene().buildIndex);
@@ -166,6 +182,8 @@ public class GameManager : MonoBehaviour
         if (restartPending) return;
 
         restartPending = true;
+        IsPaused = false;
+        AudioListener.pause = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(buildIndex);
     }

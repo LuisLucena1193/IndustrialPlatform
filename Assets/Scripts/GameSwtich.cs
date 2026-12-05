@@ -23,6 +23,8 @@ public class GameSwitch : MonoBehaviour
 
     void Update()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         if (!switchActivated && playerInside && Input.GetKeyDown(KeyCode.C))
         {
             switchActivated = true;

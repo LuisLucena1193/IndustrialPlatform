@@ -24,6 +24,8 @@ public class Door : MonoBehaviour
 
     void Update()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         bool isPlayerPressingUp = Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W);
         if (playerInside && isPlayerPressingUp && isOpen)
         {

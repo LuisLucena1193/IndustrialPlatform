@@ -13,6 +13,8 @@ public class PlayerGraphics : MonoBehaviour
 
     void Update()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         float horizontalInput = Input.GetAxis("Horizontal");
 
         if (horizontalInput > 0)
